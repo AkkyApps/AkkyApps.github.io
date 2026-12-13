@@ -40,6 +40,34 @@ icons/                       # アプリアイコン PNG
 - 対応済みKitのリンク欄は起動ごと初回表示時に1回取得する。取得失敗時は検証済みキャッシュ／同梱一覧を維持する。即時push通知ではない。
 - 初回一覧は既存Kitの8アプリ翻訳を再利用し、公開確認済みPictOrb/PAlarmを追加した。新規説明文の母語レビューは未実施。
 
+## アプリ内のお知らせと更新設定
+
+アプリ内のお知らせと更新設定は `api/v1/app-notices.json` を編集します。キーにはアプリ内一覧で使う安定IDを指定します。初期設定は対象アプリなし、強制更新オフです。
+
+```json
+{
+  "schemaVersion": 1,
+  "requiredUpdatesEnabled": false,
+  "apps": {
+    "netsudeta": {
+      "notice": {
+        "id": "notice-20261213",
+        "localizations": {
+          "ja": { "title": "お知らせ", "message": "お知らせの本文" },
+          "en-US": { "title": "Notice", "message": "Notice text" }
+        }
+      },
+      "update": { "latestVersion": "2.0.0" }
+    }
+  }
+}
+```
+
+- `notice` と `update` は独立して省略できます。お知らせの `en-US` は他の言語に対する予備の本文です。閉じた利用者にも表示したい別のお知らせには、新しいIDを付けます。
+- `latestVersion` は対象地域で配信済みのApp Store版を確認してから設定します。既定では閉じられる更新案内です。
+- 強制更新を有効にする場合は、該当アプリの `update.minimumSupportedVersion` と全体の `requiredUpdatesEnabled: true` を設定します。対象アプリでその版を取得できることを確認し、切り戻し時は全体フラグを `false` にします。
+- `node scripts/check-app-notices.mjs` と `node scripts/build.mjs --check` で検証します。公開後は `/api/v1/app-notices.json` のHTTP 200と本文の一致を確認します。
+
 ## 2026-09-10 LP導線見直し
 
 - トップを日本語の用途紹介へ変更し、Prompter/PictOrbを主役、Pantryをその直下に配置。既存のライト/ダークアイコンと角丸を維持。日本語はNoto Sans JP＋日本語システム書体、本文16px・行高1.75を基準とする。

@@ -7,3 +7,5 @@
 2026-11-04 03:27 UTC | Codex | akkyapps-lp | Codex/lp-news-pictorb-2.0 | ASC公開2.0.0/build59と日本Lookupを照合しPictOrb説明・Newsを更新。本人指定のPrompter/Pアラーム/PictOrbを同幅の主役3枚にし全10アプリ保持。build/check・10アプリ19localeカタログ・375px/1280px表示PASS。出所と許可はdocs/pictorb-2.0-lp.md。公開はこの記録時点で未実施。 | end
 
 2026-11-24 17:47 | Codex | akkyapps-lp | feature/netsudeta-remote-catalog | 公開済みの熱でた？をアプリ内カタログに追加。日米App Store ID、既存10件との一致、全11件19ロケールの形式、KitのSwiftデコード、LP生成整合を確認。公開はこの記録時点で未実施。 | end
+
+2026-12-13 22:46 | Codex | akkyapps-lp | feature/app-notices | お知らせ・更新案内向けの初期JSONと配信設定の検証を追加。お知らせなし、強制更新オフ。カタログと生成HTMLの保持、設定例の検証PASS。 | end

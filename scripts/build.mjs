@@ -7,8 +7,10 @@
 // index.html は生成物。直接編集せず data/apps.json またはテンプレートを編集すること。
 
 import { checkAppCatalog } from "./check-app-catalog.mjs";
+import { checkAppNotices } from "./check-app-notices.mjs";
 
 checkAppCatalog();
+checkAppNotices();
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
