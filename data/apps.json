@@ -2,18 +2,39 @@
   "featured": [
     {
       "appId": "prompter",
-      "headline": "原稿を見失わない。",
-      "description": "原稿管理と自動スクロールに加え、演出モードで区間ごとの速度・自動停止・メモを設定。iPhone・iPad・Mac対応。買い切り・サブスクなし。"
+      "headline": "顔を上げても、次の行がわかる。",
+      "description": "スピーチや講演に。対応端末・言語では、読み終えた行が薄くなるので、聞き手を見たあとも原稿に戻りやすい。",
+      "screenshot": {
+        "src": "images/app-store/prompter-reading.webp",
+        "width": 478,
+        "height": 1040,
+        "alt": "読み終えた原稿を薄く表示するPrompterの画面",
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/38/d3/dd/38d3dda0-5383-114d-e082-838435f799fd/Prompter-2.1.0-standard-ja-iphone-reading-8144efa0e01a.png/600x1300bb.webp"
+      }
     },
     {
       "appId": "palarm",
-      "headline": "鳴る前に、予定に合わせる。",
-      "description": "次の1回だけ時間調整やスキップができるアラーム。祝日や雨・雪の予報によるスキップにも対応。iPhoneの横向きやiPadでは、一覧と編集・設定を並べて表示できます。"
+      "headline": "鳴る前に、今回だけスキップ。",
+      "description": "明日は寝坊していい。雨なら早めに起きたい。繰り返し設定を変えず、その回だけ調整できます。",
+      "screenshot": {
+        "src": "images/app-store/palarm-adjust.webp",
+        "width": 478,
+        "height": 1040,
+        "alt": "通知から次のアラームをスキップできるPアラームの画面",
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0d/c3/5c/0dc35cad-0036-92a4-261a-21bac1d19718/02-PAlarm-2.0.0-ja-iphone.png/600x1300bb.webp"
+      }
     },
     {
       "appId": "pictorb",
-      "headline": "いつもの景色で遊ぶ。",
-      "description": "Original・Lens・Frameで、原画・部分加工・画面全体の加工を切り替え。動かせるOrb・長方形にもなるCubeで、写真や動画を自分らしく。一部の効果の保存には買い切りのPictOrb Proが必要です。"
+      "headline": "写真に、動かせるレンズを。",
+      "description": "丸・四角・ハートから選んで、レンズの中だけを加工。お気に入りの写真や動画にも、あとから重ねられます。",
+      "screenshot": {
+        "src": "images/app-store/pictorb-heart.webp",
+        "width": 478,
+        "height": 1040,
+        "alt": "ハート型レンズを重ねるぴくとーぶのカメラ画面",
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/92/4c/10924c7d-9ec7-f290-3eaa-c46fad82ea0f/PictOrb-ja-iphone-heart-63.png/600x1300bb.webp"
+      }
     }
   ],
   "sections": [
@@ -31,22 +52,22 @@
   "newsSource": {
     "name": "App Store バージョン履歴",
     "territory": "jp",
-    "verifiedAt": "2026-10-29"
+    "verifiedAt": "2026-12-15"
   },
   "apps": [
     {
       "id": "pictorb",
       "comment": "PictOrb",
-      "name": "PictOrb",
+      "name": "ぴくとーぶ",
       "section": "apps",
-      "category": "Photo & Video · Orb Camera",
-      "desc": "カメラや保存済みの写真・動画を、Original・Lens・Frameで原画・部分加工・画面全体の加工に切り替え。透明なOrb・長方形にもなるCubeを動かして遊べます。Triangle Pixelなど一部の効果の保存には、買い切りのPictOrb Proが必要です。",
+      "category": "写真・動画カメラ",
+      "desc": "丸・四角・ハートのレンズを動かして、写真や動画にガラスや万華鏡のような効果を重ねられます。撮影だけでなく、保存済みの写真や動画も編集できます。",
       "icon": {
         "type": "single",
-        "src": "icons/pictorb.png"
+        "src": "images/app-store/pictorb-221.webp"
       },
       "status": "released",
-      "version": "2.0.0",
+      "version": "2.2.1",
       "appStoreUrl": "https://apps.apple.com/jp/app/id6807662203",
       "appStoreId": "6807662203"
     },
@@ -55,15 +76,15 @@
       "comment": "Prompter",
       "name": "Prompter",
       "section": "apps",
-      "category": "Productivity · Teleprompter",
-      "desc": "原稿管理、自動スクロール、目標時間に合わせたペース計算に対応。演出モードで区間ごとの速度・自動停止・メモも設定できます。既読検知は対応端末・対応言語で利用できます。",
+      "category": "テレプロンプター",
+      "desc": "講演やプレゼンの原稿を自動スクロール。目標時間に合わせて速度を調整でき、対応端末・言語では読み終えた部分を薄く表示します。",
       "icon": {
         "type": "pair",
         "light": "icons/prompter-light.png",
         "dark": "icons/prompter-dark.png"
       },
       "status": "released",
-      "version": "2.1.1",
+      "version": "2.1.2",
       "appStoreUrl": "https://apps.apple.com/jp/app/id6762259685",
       "links": [
         {
@@ -78,17 +99,16 @@
     {
       "id": "ptimer",
       "comment": "PTimer",
-      "name": "PTimer",
+      "name": "Pタイマー",
       "section": "apps",
-      "category": "Productivity · Pomodoro Timer",
-      "desc": "好きな音とフォントで集中と休憩を切り替えるポモドーロタイマー。静かな休憩はマインドフル時間として記録できます。",
+      "category": "ポモドーロタイマー",
+      "desc": "好きな音やフォントで集中と休憩を切り替えるタイマー。ウィジェットやApple Watchで操作でき、休憩はAppleヘルスケアにマインドフル時間として記録できます。",
       "icon": {
-        "type": "pair",
-        "light": "icons/ptimer-light.png?v=20260910",
-        "dark": "icons/ptimer-dark.png?v=20260910"
+        "type": "single",
+        "src": "images/app-store/ptimer-2.webp"
       },
       "status": "released",
-      "version": "1.4.1",
+      "version": "2.0.0",
       "appStoreUrl": "https://apps.apple.com/jp/app/id6762259538",
       "appStoreId": "6762259538"
     },
@@ -97,15 +117,14 @@
       "comment": "PAlarm",
       "name": "Pアラーム",
       "section": "apps",
-      "category": "Utilities · Alarm",
-      "desc": "次の1回だけ時間調整やスキップができるアラーム。iPhoneの横向きやiPadでは、画面幅に応じて一覧と編集・設定を並べて表示。祝日や雨・雪の予報によるスキップにも対応し、予報を取得できない回は通常どおり鳴らします。",
+      "category": "目覚まし時計",
+      "desc": "繰り返し設定はそのままで、今日・明日のアラームを早める、遅らせる、スキップする。雨や雪の予報に合わせた前倒しやスキップも設定できます。",
       "icon": {
-        "type": "pair",
-        "light": "icons/palarm-light.png?v=20260827",
-        "dark": "icons/palarm-dark.png?v=20260827"
+        "type": "single",
+        "src": "images/app-store/palarm-2.webp"
       },
       "status": "released",
-      "version": "1.2.0",
+      "version": "2.0.0",
       "appStoreId": "6800244742",
       "appStoreUrl": "https://apps.apple.com/jp/app/id6800244742"
     },
@@ -114,15 +133,15 @@
       "comment": "Phonoria",
       "name": "Phonoria",
       "section": "apps",
-      "category": "Music · Local Player",
-      "desc": "ローカル／クラウドの音源、Apple Musicライブラリ、購入・取り込み曲をひとつにまとめる音楽プレーヤー。大規模ライブラリの検索とA-Bループに対応。",
+      "category": "音楽プレーヤー",
+      "desc": "手持ちの音源やApple Musicライブラリをまとめて再生。曲の一部をA-Bループで繰り返せます。Plusでは歌詞の登録や、名前付きのA-B区間の保存に対応します。",
       "icon": {
         "type": "pair",
         "light": "icons/phonoria-light.png",
         "dark": "icons/phonoria-dark.png"
       },
       "status": "released",
-      "version": "2.1.1",
+      "version": "2.3.0",
       "appStoreUrl": "https://apps.apple.com/jp/app/id6771007670",
       "appStoreId": "6771007670"
     },
@@ -131,17 +150,33 @@
       "comment": "Pantry",
       "name": "Pantry",
       "section": "apps",
-      "category": "Food & Drink · Expiry Tracker",
-      "desc": "声や手入力で食品・調味料・買うものを管理し、期限通知やiCloud共有に対応。iPadでは複数ウィンドウも利用できます。AIレシピはiOS 27以降とAppleの対応環境が必要。Pantry+は月額・年額・買い切りから選べます。",
+      "category": "食品・買い物管理",
+      "desc": "食品の名前・量・期限を話して登録し、使い切りを期限通知でサポート。調味料や買い物リストも管理でき、iCloud共有のほか、対応環境では在庫を使ったAIレシピにも対応します。",
       "icon": {
         "type": "pair",
         "light": "icons/pantry-light.png",
         "dark": "icons/pantry-dark.png"
       },
       "status": "released",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "appStoreUrl": "https://apps.apple.com/jp/app/id6781726758",
       "appStoreId": "6781726758"
+    },
+    {
+      "id": "netsudeta",
+      "comment": "NetsuDeta",
+      "section": "apps",
+      "status": "released",
+      "appStoreId": "6831968125",
+      "appStoreUrl": "https://apps.apple.com/jp/app/id6831968125",
+      "name": "熱でた？",
+      "category": "体温記録",
+      "desc": "自分と家族の体温を分けて記録。測定履歴やグラフで経過を見返し、画像にして共有できます。Plusでは印刷用のPDFも作れます。",
+      "icon": {
+        "type": "single",
+        "src": "images/app-store/netsudeta.webp"
+      },
+      "version": "1.2.0"
     },
     {
       "id": "divisionmaster4",
@@ -225,6 +260,126 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-14",
+      "appId": "palarm",
+      "version": "2.0.0",
+      "title": "Pアラーム 2.0.0 を公開しました",
+      "body": "ホーム画面とアラームの編集画面を見直しました。\n・今日・明日の予定を一覧で確認し、1件ずつ早めたり、遅らせたり、スキップしたりできます。\n・次に鳴るのがスヌーズ中のアラームなら、再び鳴る時刻をホームに表示します。ホームでの時刻変更に加え、Live Activityからもスキップや10分の延期ができます。\n・内蔵アラーム音を3種類追加しました。\n・ライトとダークで太陽・月が切り替わる、新しいアイコンになりました。",
+      "url": "https://apps.apple.com/jp/app/id6800244742"
+    },
+    {
+      "date": "2026-12-04",
+      "appId": "prompter",
+      "version": "2.1.2",
+      "title": "Prompter 2.1.2 を公開しました",
+      "body": "章の持ち時間を設定した原稿で、再生を開始できないことがある問題を修正しました。",
+      "url": "https://apps.apple.com/jp/app/id6762259685"
+    },
+    {
+      "date": "2026-12-03",
+      "appId": "netsudeta",
+      "version": "1.2.0",
+      "title": "熱でた？ 1.2.0 を公開しました",
+      "body": "表示中の体温グラフと測定記録を画像にまとめて、保存・共有できるようになりました。Plusでは、印刷用のA4 PDFも作成できます。",
+      "url": "https://apps.apple.com/jp/app/id6831968125"
+    },
+    {
+      "date": "2026-11-26",
+      "appId": "netsudeta",
+      "version": "1.1.2",
+      "title": "熱でた？ 1.1.2 を公開しました",
+      "body": "名前やアバターを変更しやすくしました。髪型や服、冷却シート、氷のうを追加し、編集中の内容を間違えて消さないよう改善しました。Plusではメガネとサングラス5種、犬3種、ボール4種を選べます。",
+      "url": "https://apps.apple.com/jp/app/id6831968125"
+    },
+    {
+      "date": "2026-11-24",
+      "appId": "ptimer",
+      "version": "2.0.0",
+      "title": "Pタイマー 2.0.0 を公開しました",
+      "body": "・ホーム画面のウィジェットから、タイマーの開始・一時停止・再開・フェーズ切り替え・終了ができます。\n・ライブアクティビティからアプリを開かずに次のフェーズへ進めます。\n・iPhoneとApple Watchで同じセッションを操作できます。Apple Watch単独でも使えます。\n・タイマーの復元とセッション終了時の確認画面を改善しました。",
+      "url": "https://apps.apple.com/jp/app/id6762259538"
+    },
+    {
+      "date": "2026-11-23",
+      "appId": "pictorb",
+      "version": "2.2.1",
+      "title": "ぴくとーぶ 2.2.1 を公開しました",
+      "body": "標準のアプリアイコンがピンクのハートになりました。設定からブルーやアンバーも選べます。",
+      "url": "https://apps.apple.com/jp/app/id6807662203"
+    },
+    {
+      "date": "2026-11-21",
+      "appId": "phonoria",
+      "version": "2.3.0",
+      "title": "Phonoria 2.3.0 を公開しました",
+      "body": "【アップグレードパス対象の機能】\n・曲ごとの歌詞登録・編集を追加し、保存済みの歌詞を再生中の専用ボタンから開けるようにしました。\n・名前付きのA-Bお気に入りを保存・呼び出しできるようになりました。\n・ローカル曲のアートワークを手動で設定できるようになりました。\n\n2.2.0までにPhonoriaを取得した方は、上記3機能を追加購入なしで利用できます。\n年間アップグレードパスで取得した機能は、パスの期限後も引き続き利用できます。\n\n【通常機能の追加・改善】\n・ミニプレイヤーに次の曲ボタンを追加しました。\n・検索を開くとすぐに入力できるようになりました。検索タブの押し直しでも入力を再開できます。\n・検索と歌詞入力で、ボタンや下方向のドラッグによりキーボードを閉じられるようになりました。",
+      "url": "https://apps.apple.com/jp/app/id6771007670"
+    },
+    {
+      "date": "2026-11-17",
+      "appId": "pantry",
+      "version": "2.2.1",
+      "title": "Pantry 2.2.1 を公開しました",
+      "body": "・AIレシピの分量調整と、材料・手順の整合性を改善しました。\n・レシピで使う材料と、在庫・買うものの照合を改善しました。\n・冷たい缶詰料理に不要な加熱確認文が付く問題を修正しました。\n・Pantry+の買い切り購入とサブスクリプションの認識を改善しました。\n・ウィジェットのピン留めレシピ表示と登録ボタンを改善し、買うものの登録ボタンを追加しました。",
+      "url": "https://apps.apple.com/jp/app/id6781726758"
+    },
+    {
+      "date": "2026-11-17",
+      "appId": "phonoria",
+      "version": "2.2.0",
+      "title": "Phonoria 2.2.0 を公開しました",
+      "body": "・取り込んだローカル曲の表示名を変更できるようになりました。音源ファイルを変更せず、再スキャン後も名前を保持します。\n・曲一覧からシャッフル再生や全曲リピートを直接始められるようになりました。\n・英語表示で、曲情報の未設定表示や検索欄の案内文が日本語になる不具合を修正しました。",
+      "url": "https://apps.apple.com/jp/app/id6771007670"
+    },
+    {
+      "date": "2026-11-13",
+      "appId": "netsudeta",
+      "version": "1.1.1",
+      "title": "熱でた？ 1.1.1 を公開しました",
+      "body": "軽微な改善を行いました。",
+      "url": "https://apps.apple.com/jp/app/id6831968125"
+    },
+    {
+      "date": "2026-11-12",
+      "appId": "pictorb",
+      "version": "2.2.0",
+      "title": "ぴくとーぶ 2.2.0 を公開しました",
+      "body": "・ハート型のレンズ「Heart」を追加しました。Orb・Cubeと同じく、形状は無料で使えます。\n・ハートをタップすると、触れた位置を中心にレンズ全体がぷるんと弾みます。ドラッグ・ピンチ・回転にも対応しています。\n・写真・動画の撮影と読み込み編集で使えます。Proエフェクトを使った保存にはPictOrb Proが必要です。\n・Plainレンズでは、レンズの内側と外側に別々の色フィルターを付けられるようになりました。\n・Inside／Outsideから5つの基本色と「色なし」を無料で選べます。自由色はPictOrb Proで使えます。",
+      "url": "https://apps.apple.com/jp/app/id6807662203"
+    },
+    {
+      "date": "2026-11-11",
+      "appId": "netsudeta",
+      "version": "1.1.0",
+      "title": "熱でた？ 1.1.0 を公開しました",
+      "body": "・iPadに対応しました。広い画面では体温入力と履歴を並べて表示できます。\n・アバター作成にランダム生成を追加しました。\n・人物編集の名前入力欄の表示を修正しました。",
+      "url": "https://apps.apple.com/jp/app/id6831968125"
+    },
+    {
+      "date": "2026-11-09",
+      "appId": "netsudeta",
+      "version": "1.0.0",
+      "title": "熱でた？ 1.0.0 を公開しました",
+      "body": "初回リリース",
+      "url": "https://apps.apple.com/jp/app/id6831968125"
+    },
+    {
+      "date": "2026-11-07",
+      "appId": "palarm",
+      "version": "1.3.0",
+      "title": "Pアラーム 1.3.0 を公開しました",
+      "body": "雨や雪の日のアラームを、もっと柔軟に設定できるようになりました。\n・雨と雪それぞれで、通常どおり・スキップ・15／30／45／60分早く鳴らす設定を選べます。\n・2か月分のアラームカレンダーを追加しました。予報がある日には天気マークを表示します。\n・中・大ウィジェットでアラームカレンダーを確認できます。\n・祝日のみ鳴らす設定を追加しました（祝日データ対応地域）。\n・コントロールセンターからPアラームを開けるようになりました。\n・アラームの編集画面、横向き表示、アプリを開き直したときの表示を改善しました。",
+      "url": "https://apps.apple.com/jp/app/id6800244742"
+    },
+    {
+      "date": "2026-11-06",
+      "appId": "pictorb",
+      "version": "2.1.0",
+      "title": "ぴくとーぶ 2.1.0 を公開しました",
+      "body": "・ハート型のレンズ「Heart」を追加しました。Orb・Cubeと同じく、形状は無料で使えます。\n・ハートをタップすると、触れた位置を中心にレンズ全体がぷるんと弾みます。ドラッグ・ピンチ・回転にも対応しています。\n・写真・動画の撮影と読み込み編集で使えます。Proエフェクトを使った保存にはPictOrb Proが必要です。",
+      "url": "https://apps.apple.com/jp/app/id6807662203"
+    },
     {
       "date": "2026-11-04",
       "appId": "pictorb",

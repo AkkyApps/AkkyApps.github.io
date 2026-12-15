@@ -58,6 +58,15 @@ for (const item of featured) {
   if (!data.apps.some((app) => app.id === item.appId && app.status === 'released')) {
     throw new Error(`Featured app must be released: ${item.appId}`);
   }
+  if (item.screenshot) {
+    const { src, width, height, alt } = item.screenshot;
+    if (!/^images\/app-store\/[a-z0-9-]+\.webp$/.test(src) ||
+        ![width, height].every((value) => Number.isInteger(value) && value > 0) ||
+        typeof alt !== "string" || !alt.trim() ||
+        !readFileSync(join(root, src)).length) {
+      throw new Error(`Invalid featured screenshot: ${item.appId}`);
+    }
+  }
 }
 
 const APPLE_SVG =
@@ -237,13 +246,14 @@ function renderNewsSection(news) {
 
 // ── 組み立て ──
 const featuredHtml = featured.length ? `<section class="apps-section featured-section" id="featured" aria-labelledby="featured-title">
-  <h2 class="section-label" id="featured-title">毎日のひと場面に</h2>
+  <h2 class="section-label" id="featured-title">おすすめのアプリ</h2>
   <div class="featured-grid">${featured.map((item) => {
     const app = data.apps.find((app) => app.id === item.appId);
     return `<article class="app-card featured-card featured-card--${escAttr(app.id)}">
-      ${renderIcon(app)}
-      <div class="featured-copy"><p class="featured-name">${esc(app.name)}</p>
-      <h3>${esc(item.headline)}</h3><p class="app-desc">${esc(item.description)}</p></div>
+      <div class="featured-copy"><div class="featured-brand">${renderIcon(app)}
+      <p class="featured-name">${esc(app.name)}</p></div>
+      <h3>${esc(item.headline)}</h3><p class="app-desc">${esc(item.description)}</p></div>${item.screenshot ? `
+      <div class="featured-media"><img src="${escAttr(item.screenshot.src)}" width="${item.screenshot.width}" height="${item.screenshot.height}" alt="${escAttr(item.screenshot.alt)}" loading="lazy" decoding="async"></div>` : ""}
       <div class="featured-links">${renderFooter(app)}</div>
     </article>`;
   }).join('\n')}</div>

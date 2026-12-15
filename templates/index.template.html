@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AkkyApps</title>
-  <meta name="description" content="話す。遊ぶ。暮らす。原稿を見失わないPrompter、写真と動画で遊ぶPictOrb、食品管理のPantry。AkkyAppsのiOSアプリをご紹介します。">
+  <meta name="description" content="原稿を読むPrompter、鳴る前に調整できるPアラーム、写真と動画で遊ぶPictOrb。AkkyAppsのiPhone・iPadアプリと更新情報をご紹介します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
@@ -502,24 +502,33 @@
   </style>
   <style>
     /* Japanese hierarchy and featured product layout. */
-    :root { --blue-dark: #116e3e; }
-    .hero-badge { color: var(--blue-dark); background: #eef6ef; }
-    .hero { padding-top: 64px; padding-bottom: 52px; }
-    .hero h1 { color: #183e2e; }
+    :root { --blue: #464280; --blue-dark: #3d3977; --blue-light: #eeedf8; }
+    .hero-badge { color: var(--blue-dark); background: var(--blue-light); }
+    .hero { padding-top: 48px; padding-bottom: 34px; }
+    .hero h1 { color: #232038; }
     .hero p { max-width: 600px; line-height: 1.75; }
-    .hero-en { display: block; margin-top: 14px; font-size: 16px; color: var(--text-3); }
     .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
-    .featured-card { padding: 28px; gap: 24px; border: 1px solid #e1e9e1; }
-    .featured-card--prompter { background: #f1f7f0; }
-    .featured-card--pictorb { background: #f0f3fa; border-color: #e0e5f0; }
-    .featured-card--palarm { background: #faf7ef; }
-    .featured-card .app-icon { width: 80px; height: 80px; border-radius: 18px; margin-bottom: 10px; }
-    .featured-card .app-icon-pair { height: 90px; }
-    .featured-card .mode-icon { width: 72px; height: 72px; border-radius: 16px; }
-    .featured-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #42554c; }
-    .featured-copy h3 { font-size: 24px; font-weight: 700; line-height: 1.4; letter-spacing: 0; margin-bottom: 16px; }
+    .featured-card { padding: 18px; gap: 16px; border: 1px solid #e5e1eb; }
+    .featured-card--prompter { background: #f7f4fa; }
+    .featured-card--pictorb { background: #f1f5fb; border-color: #e0e5f0; }
+    .featured-card--palarm { background: #fcf7ef; border-color: #efe5d7; }
+    .featured-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .featured-card .app-icon { width: 40px; height: 40px; border-radius: 10px; }
+    .featured-card .app-icon-pair { width: 40px; height: 40px; min-width: 40px; }
+    .featured-card .mode-icon { inset: 0; width: 40px; height: 40px; border-radius: 10px; transform: none; }
+    .featured-card .mode-icon--dark { display: none; }
+    .featured-card:hover .mode-icon, .featured-card:focus-within .mode-icon { transform: none; }
+    .featured-name { font-size: 16px; font-weight: 700; color: #363145; }
+    .featured-copy h3 { font-size: 22px; font-weight: 700; line-height: 1.45; letter-spacing: 0; margin-bottom: 8px; }
     .featured-copy .app-desc { max-width: 36em; }
+    .featured-media { display: grid; place-items: center; margin-top: auto; padding: 12px; border-radius: 12px; background: rgb(255 255 255 / 55%); }
+    .featured-media img { display: block; width: auto; height: 244px; max-width: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 5px 15px rgb(28 23 48 / 12%); }
     .featured-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: auto; }
+    @media (min-width: 781px) {
+      .featured-copy { flex: 1; }
+      .featured-media { margin-top: 0; }
+      .featured-links { min-height: 106px; align-items: flex-start; margin-top: 0; }
+    }
     .app-category, .footer-copy, .footer-links a { font-size: 14px; }
     .app-store-btn, .open-tool-btn, .news-text, .news-title, .news-history summary { font-size: 16px; }
     .open-tool-btn, .footer-links a, .news-history summary { color: var(--blue-dark); }
@@ -527,12 +536,11 @@
     p { line-break: strict; overflow-wrap: anywhere; }
     section[id] { scroll-margin-top: 80px; }
     a:focus-visible, summary:focus-visible { outline: 3px solid #2465b3; outline-offset: 4px; }
-    @media (max-width: 1000px) {
+    @media (max-width: 780px) {
       .featured-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 700px) {
-      .featured-grid { grid-template-columns: 1fr; }
-      .featured-card { padding: 28px; }
+      .featured-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 29%); }
+      .featured-media { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding: 0; background: none; }
+      .featured-media img { width: 100%; height: auto; max-height: 250px; }
       .nav-inner { padding-inline: 16px; }
       .nav-links { gap: 14px; }
       .hero { padding: 48px 20px 40px; }
@@ -540,7 +548,7 @@
     @media (max-width: 380px) {
       .nav-links { gap: 10px; }
       .nav-link { font-size: 14px; }
-      .featured-card { padding: 24px; }
+      .featured-card { padding: 14px; gap: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -563,10 +571,9 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">AkkyApps · iOS Apps</div>
-  <h1>話す。遊ぶ。暮らす。</h1>
-  <p>毎日のひと場面に、ちょうどいいアプリを。<br>シンプルで、使っていて気持ちいい。</p>
-  <span class="hero-en" lang="en">Simple apps, crafted with care.</span>
+  <div class="hero-badge">iPhone・iPad</div>
+  <h1>AkkyAppsのアプリ</h1>
+  <p>原稿を読む、朝のアラームを調整する、写真で遊ぶ。</p>
 </section>
 
 {{FEATURED_SECTION}}
@@ -577,7 +584,7 @@
   <div class="about-inner">
     <div class="about-avatar">A</div>
     <h2>AkkyApps</h2>
-    <p>「使っていて気持ちいい」アプリを目指して、個人で iOS アプリを開発しています。シンプルさと使いやすさを大切に。</p>
+    <p>暮らしや学習に使えるiPhone・iPadアプリを個人で開発しています。</p>
   </div>
 </section>
 

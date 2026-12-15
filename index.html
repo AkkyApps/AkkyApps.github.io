@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AkkyApps</title>
-  <meta name="description" content="話す。遊ぶ。暮らす。原稿を見失わないPrompter、写真と動画で遊ぶPictOrb、食品管理のPantry。AkkyAppsのiOSアプリをご紹介します。">
+  <meta name="description" content="原稿を読むPrompter、鳴る前に調整できるPアラーム、写真と動画で遊ぶPictOrb。AkkyAppsのiPhone・iPadアプリと更新情報をご紹介します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
@@ -502,24 +502,33 @@
   </style>
   <style>
     /* Japanese hierarchy and featured product layout. */
-    :root { --blue-dark: #116e3e; }
-    .hero-badge { color: var(--blue-dark); background: #eef6ef; }
-    .hero { padding-top: 64px; padding-bottom: 52px; }
-    .hero h1 { color: #183e2e; }
+    :root { --blue: #464280; --blue-dark: #3d3977; --blue-light: #eeedf8; }
+    .hero-badge { color: var(--blue-dark); background: var(--blue-light); }
+    .hero { padding-top: 48px; padding-bottom: 34px; }
+    .hero h1 { color: #232038; }
     .hero p { max-width: 600px; line-height: 1.75; }
-    .hero-en { display: block; margin-top: 14px; font-size: 16px; color: var(--text-3); }
     .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
-    .featured-card { padding: 28px; gap: 24px; border: 1px solid #e1e9e1; }
-    .featured-card--prompter { background: #f1f7f0; }
-    .featured-card--pictorb { background: #f0f3fa; border-color: #e0e5f0; }
-    .featured-card--palarm { background: #faf7ef; }
-    .featured-card .app-icon { width: 80px; height: 80px; border-radius: 18px; margin-bottom: 10px; }
-    .featured-card .app-icon-pair { height: 90px; }
-    .featured-card .mode-icon { width: 72px; height: 72px; border-radius: 16px; }
-    .featured-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #42554c; }
-    .featured-copy h3 { font-size: 24px; font-weight: 700; line-height: 1.4; letter-spacing: 0; margin-bottom: 16px; }
+    .featured-card { padding: 18px; gap: 16px; border: 1px solid #e5e1eb; }
+    .featured-card--prompter { background: #f7f4fa; }
+    .featured-card--pictorb { background: #f1f5fb; border-color: #e0e5f0; }
+    .featured-card--palarm { background: #fcf7ef; border-color: #efe5d7; }
+    .featured-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .featured-card .app-icon { width: 40px; height: 40px; border-radius: 10px; }
+    .featured-card .app-icon-pair { width: 40px; height: 40px; min-width: 40px; }
+    .featured-card .mode-icon { inset: 0; width: 40px; height: 40px; border-radius: 10px; transform: none; }
+    .featured-card .mode-icon--dark { display: none; }
+    .featured-card:hover .mode-icon, .featured-card:focus-within .mode-icon { transform: none; }
+    .featured-name { font-size: 16px; font-weight: 700; color: #363145; }
+    .featured-copy h3 { font-size: 22px; font-weight: 700; line-height: 1.45; letter-spacing: 0; margin-bottom: 8px; }
     .featured-copy .app-desc { max-width: 36em; }
+    .featured-media { display: grid; place-items: center; margin-top: auto; padding: 12px; border-radius: 12px; background: rgb(255 255 255 / 55%); }
+    .featured-media img { display: block; width: auto; height: 244px; max-width: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 5px 15px rgb(28 23 48 / 12%); }
     .featured-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: auto; }
+    @media (min-width: 781px) {
+      .featured-copy { flex: 1; }
+      .featured-media { margin-top: 0; }
+      .featured-links { min-height: 106px; align-items: flex-start; margin-top: 0; }
+    }
     .app-category, .footer-copy, .footer-links a { font-size: 14px; }
     .app-store-btn, .open-tool-btn, .news-text, .news-title, .news-history summary { font-size: 16px; }
     .open-tool-btn, .footer-links a, .news-history summary { color: var(--blue-dark); }
@@ -527,12 +536,11 @@
     p { line-break: strict; overflow-wrap: anywhere; }
     section[id] { scroll-margin-top: 80px; }
     a:focus-visible, summary:focus-visible { outline: 3px solid #2465b3; outline-offset: 4px; }
-    @media (max-width: 1000px) {
+    @media (max-width: 780px) {
       .featured-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 700px) {
-      .featured-grid { grid-template-columns: 1fr; }
-      .featured-card { padding: 28px; }
+      .featured-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 29%); }
+      .featured-media { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding: 0; background: none; }
+      .featured-media img { width: 100%; height: auto; max-height: 250px; }
       .nav-inner { padding-inline: 16px; }
       .nav-links { gap: 14px; }
       .hero { padding: 48px 20px 40px; }
@@ -540,7 +548,7 @@
     @media (max-width: 380px) {
       .nav-links { gap: 10px; }
       .nav-link { font-size: 14px; }
-      .featured-card { padding: 24px; }
+      .featured-card { padding: 14px; gap: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -566,21 +574,21 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">AkkyApps · iOS Apps</div>
-  <h1>話す。遊ぶ。暮らす。</h1>
-  <p>毎日のひと場面に、ちょうどいいアプリを。<br>シンプルで、使っていて気持ちいい。</p>
-  <span class="hero-en" lang="en">Simple apps, crafted with care.</span>
+  <div class="hero-badge">iPhone・iPad</div>
+  <h1>AkkyAppsのアプリ</h1>
+  <p>原稿を読む、朝のアラームを調整する、写真で遊ぶ。</p>
 </section>
 
 <section class="apps-section featured-section" id="featured" aria-labelledby="featured-title">
-  <h2 class="section-label" id="featured-title">毎日のひと場面に</h2>
+  <h2 class="section-label" id="featured-title">おすすめのアプリ</h2>
   <div class="featured-grid"><article class="app-card featured-card featured-card--prompter">
-              <div class="app-icon-pair" aria-label="Prompter app icon, light and dark modes">
+      <div class="featured-copy"><div class="featured-brand">        <div class="app-icon-pair" aria-label="Prompter app icon, light and dark modes">
           <img class="mode-icon mode-icon--light" src="icons/prompter-light.png" alt="">
           <img class="mode-icon mode-icon--dark" src="icons/prompter-dark.png" alt="">
         </div>
-      <div class="featured-copy"><p class="featured-name">Prompter</p>
-      <h3>原稿を見失わない。</h3><p class="app-desc">原稿管理と自動スクロールに加え、演出モードで区間ごとの速度・自動停止・メモを設定。iPhone・iPad・Mac対応。買い切り・サブスクなし。</p></div>
+      <p class="featured-name">Prompter</p></div>
+      <h3>顔を上げても、次の行がわかる。</h3><p class="app-desc">スピーチや講演に。対応端末・言語では、読み終えた行が薄くなるので、聞き手を見たあとも原稿に戻りやすい。</p></div>
+      <div class="featured-media"><img src="images/app-store/prompter-reading.webp" width="478" height="1040" alt="読み終えた原稿を薄く表示するPrompterの画面" loading="lazy" decoding="async"></div>
       <div class="featured-links">      <div class="app-footer">
         <a class="app-store-btn" href="https://apps.apple.com/jp/app/id6762259685" target="_blank" rel="noopener" aria-label="Download Prompter on the App Store">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.182 8.39C11.17 6.888 12.42 6.16 12.48 6.12c-.7-1.023-1.793-1.162-2.18-1.18-0.93-.094-1.814.549-2.285.549-.47 0-1.197-.535-1.97-.52-1.014.015-1.95.59-2.473 1.5C2.47 8.13 3.23 10.91 4.24 12.44c.5.722 1.098 1.537 1.884 1.508.754-.03 1.04-.487 1.952-.487.912 0 1.172.487 1.972.472.813-.014 1.326-.74 1.82-1.463.576-.836.812-1.651.824-1.693-.018-.008-1.528-.587-1.51-2.387z" fill="white"/><path d="M9.773 3.48C10.198 2.97 10.48 2.27 10.4 1.56c-.596.025-1.323.4-1.75.904-.388.45-.726 1.172-.635 1.86.666.05 1.34-.34 1.758-.844z" fill="white"/></svg>
@@ -595,12 +603,12 @@
       </div></div>
     </article>
 <article class="app-card featured-card featured-card--palarm">
-              <div class="app-icon-pair" aria-label="Pアラーム app icon, light and dark modes">
-          <img class="mode-icon mode-icon--light" src="icons/palarm-light.png?v=20260827" alt="">
-          <img class="mode-icon mode-icon--dark" src="icons/palarm-dark.png?v=20260827" alt="">
+      <div class="featured-copy"><div class="featured-brand">        <div class="app-icon">
+          <img src="images/app-store/palarm-2.webp" alt="Pアラーム app icon">
         </div>
-      <div class="featured-copy"><p class="featured-name">Pアラーム</p>
-      <h3>鳴る前に、予定に合わせる。</h3><p class="app-desc">次の1回だけ時間調整やスキップができるアラーム。祝日や雨・雪の予報によるスキップにも対応。iPhoneの横向きやiPadでは、一覧と編集・設定を並べて表示できます。</p></div>
+      <p class="featured-name">Pアラーム</p></div>
+      <h3>鳴る前に、今回だけスキップ。</h3><p class="app-desc">明日は寝坊していい。雨なら早めに起きたい。繰り返し設定を変えず、その回だけ調整できます。</p></div>
+      <div class="featured-media"><img src="images/app-store/palarm-adjust.webp" width="478" height="1040" alt="通知から次のアラームをスキップできるPアラームの画面" loading="lazy" decoding="async"></div>
       <div class="featured-links">      <div class="app-footer">
         <a class="app-store-btn" href="https://apps.apple.com/jp/app/id6800244742" target="_blank" rel="noopener" aria-label="Download Pアラーム on the App Store">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.182 8.39C11.17 6.888 12.42 6.16 12.48 6.12c-.7-1.023-1.793-1.162-2.18-1.18-0.93-.094-1.814.549-2.285.549-.47 0-1.197-.535-1.97-.52-1.014.015-1.95.59-2.473 1.5C2.47 8.13 3.23 10.91 4.24 12.44c.5.722 1.098 1.537 1.884 1.508.754-.03 1.04-.487 1.952-.487.912 0 1.172.487 1.972.472.813-.014 1.326-.74 1.82-1.463.576-.836.812-1.651.824-1.693-.018-.008-1.528-.587-1.51-2.387z" fill="white"/><path d="M9.773 3.48C10.198 2.97 10.48 2.27 10.4 1.56c-.596.025-1.323.4-1.75.904-.388.45-.726 1.172-.635 1.86.666.05 1.34-.34 1.758-.844z" fill="white"/></svg>
@@ -609,13 +617,14 @@
       </div></div>
     </article>
 <article class="app-card featured-card featured-card--pictorb">
-              <div class="app-icon">
-          <img src="icons/pictorb.png" alt="PictOrb app icon">
+      <div class="featured-copy"><div class="featured-brand">        <div class="app-icon">
+          <img src="images/app-store/pictorb-221.webp" alt="ぴくとーぶ app icon">
         </div>
-      <div class="featured-copy"><p class="featured-name">PictOrb</p>
-      <h3>いつもの景色で遊ぶ。</h3><p class="app-desc">Original・Lens・Frameで、原画・部分加工・画面全体の加工を切り替え。動かせるOrb・長方形にもなるCubeで、写真や動画を自分らしく。一部の効果の保存には買い切りのPictOrb Proが必要です。</p></div>
+      <p class="featured-name">ぴくとーぶ</p></div>
+      <h3>写真に、動かせるレンズを。</h3><p class="app-desc">丸・四角・ハートから選んで、レンズの中だけを加工。お気に入りの写真や動画にも、あとから重ねられます。</p></div>
+      <div class="featured-media"><img src="images/app-store/pictorb-heart.webp" width="478" height="1040" alt="ハート型レンズを重ねるぴくとーぶのカメラ画面" loading="lazy" decoding="async"></div>
       <div class="featured-links">      <div class="app-footer">
-        <a class="app-store-btn" href="https://apps.apple.com/jp/app/id6807662203" target="_blank" rel="noopener" aria-label="Download PictOrb on the App Store">
+        <a class="app-store-btn" href="https://apps.apple.com/jp/app/id6807662203" target="_blank" rel="noopener" aria-label="Download ぴくとーぶ on the App Store">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.182 8.39C11.17 6.888 12.42 6.16 12.48 6.12c-.7-1.023-1.793-1.162-2.18-1.18-0.93-.094-1.814.549-2.285.549-.47 0-1.197-.535-1.97-.52-1.014.015-1.95.59-2.473 1.5C2.47 8.13 3.23 10.91 4.24 12.44c.5.722 1.098 1.537 1.884 1.508.754-.03 1.04-.487 1.952-.487.912 0 1.172.487 1.972.472.813-.014 1.326-.74 1.82-1.463.576-.836.812-1.651.824-1.693-.018-.008-1.528-.587-1.51-2.387z" fill="white"/><path d="M9.773 3.48C10.198 2.97 10.48 2.27 10.4 1.56c-.596.025-1.323.4-1.75.904-.388.45-.726 1.172-.635 1.86.666.05 1.34-.34 1.758-.844z" fill="white"/></svg>
           App Store
         </a>
@@ -630,18 +639,17 @@
     <!-- PTimer -->
     <div class="app-card">
       <div class="app-header">
-        <div class="app-icon-pair" aria-label="PTimer app icon, light and dark modes">
-          <img class="mode-icon mode-icon--light" src="icons/ptimer-light.png?v=20260910" alt="">
-          <img class="mode-icon mode-icon--dark" src="icons/ptimer-dark.png?v=20260910" alt="">
+        <div class="app-icon">
+          <img src="images/app-store/ptimer-2.webp" alt="Pタイマー app icon">
         </div>
         <div class="app-meta">
-          <div class="app-name">PTimer</div>
-          <div class="app-category">Productivity · Pomodoro Timer</div>
+          <div class="app-name">Pタイマー</div>
+          <div class="app-category">ポモドーロタイマー</div>
         </div>
       </div>
-      <p class="app-desc">好きな音とフォントで集中と休憩を切り替えるポモドーロタイマー。静かな休憩はマインドフル時間として記録できます。</p>
+      <p class="app-desc">好きな音やフォントで集中と休憩を切り替えるタイマー。ウィジェットやApple Watchで操作でき、休憩はAppleヘルスケアにマインドフル時間として記録できます。</p>
       <div class="app-footer">
-        <a class="app-store-btn" href="https://apps.apple.com/jp/app/id6762259538" target="_blank" rel="noopener" aria-label="Download PTimer on the App Store">
+        <a class="app-store-btn" href="https://apps.apple.com/jp/app/id6762259538" target="_blank" rel="noopener" aria-label="Download Pタイマー on the App Store">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.182 8.39C11.17 6.888 12.42 6.16 12.48 6.12c-.7-1.023-1.793-1.162-2.18-1.18-0.93-.094-1.814.549-2.285.549-.47 0-1.197-.535-1.97-.52-1.014.015-1.95.59-2.473 1.5C2.47 8.13 3.23 10.91 4.24 12.44c.5.722 1.098 1.537 1.884 1.508.754-.03 1.04-.487 1.952-.487.912 0 1.172.487 1.972.472.813-.014 1.326-.74 1.82-1.463.576-.836.812-1.651.824-1.693-.018-.008-1.528-.587-1.51-2.387z" fill="white"/><path d="M9.773 3.48C10.198 2.97 10.48 2.27 10.4 1.56c-.596.025-1.323.4-1.75.904-.388.45-.726 1.172-.635 1.86.666.05 1.34-.34 1.758-.844z" fill="white"/></svg>
           App Store
         </a>
@@ -657,10 +665,10 @@
         </div>
         <div class="app-meta">
           <div class="app-name">Phonoria</div>
-          <div class="app-category">Music · Local Player</div>
+          <div class="app-category">音楽プレーヤー</div>
         </div>
       </div>
-      <p class="app-desc">ローカル／クラウドの音源、Apple Musicライブラリ、購入・取り込み曲をひとつにまとめる音楽プレーヤー。大規模ライブラリの検索とA-Bループに対応。</p>
+      <p class="app-desc">手持ちの音源やApple Musicライブラリをまとめて再生。曲の一部をA-Bループで繰り返せます。Plusでは歌詞の登録や、名前付きのA-B区間の保存に対応します。</p>
       <div class="app-footer">
         <a class="app-store-btn" href="https://apps.apple.com/jp/app/id6771007670" target="_blank" rel="noopener" aria-label="Download Phonoria on the App Store">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.182 8.39C11.17 6.888 12.42 6.16 12.48 6.12c-.7-1.023-1.793-1.162-2.18-1.18-0.93-.094-1.814.549-2.285.549-.47 0-1.197-.535-1.97-.52-1.014.015-1.95.59-2.473 1.5C2.47 8.13 3.23 10.91 4.24 12.44c.5.722 1.098 1.537 1.884 1.508.754-.03 1.04-.487 1.952-.487.912 0 1.172.487 1.972.472.813-.014 1.326-.74 1.82-1.463.576-.836.812-1.651.824-1.693-.018-.008-1.528-.587-1.51-2.387z" fill="white"/><path d="M9.773 3.48C10.198 2.97 10.48 2.27 10.4 1.56c-.596.025-1.323.4-1.75.904-.388.45-.726 1.172-.635 1.86.666.05 1.34-.34 1.758-.844z" fill="white"/></svg>
@@ -678,12 +686,32 @@
         </div>
         <div class="app-meta">
           <div class="app-name">Pantry</div>
-          <div class="app-category">Food &amp; Drink · Expiry Tracker</div>
+          <div class="app-category">食品・買い物管理</div>
         </div>
       </div>
-      <p class="app-desc">声や手入力で食品・調味料・買うものを管理し、期限通知やiCloud共有に対応。iPadでは複数ウィンドウも利用できます。AIレシピはiOS 27以降とAppleの対応環境が必要。Pantry+は月額・年額・買い切りから選べます。</p>
+      <p class="app-desc">食品の名前・量・期限を話して登録し、使い切りを期限通知でサポート。調味料や買い物リストも管理でき、iCloud共有のほか、対応環境では在庫を使ったAIレシピにも対応します。</p>
       <div class="app-footer">
         <a class="app-store-btn" href="https://apps.apple.com/jp/app/id6781726758" target="_blank" rel="noopener" aria-label="Download Pantry on the App Store">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.182 8.39C11.17 6.888 12.42 6.16 12.48 6.12c-.7-1.023-1.793-1.162-2.18-1.18-0.93-.094-1.814.549-2.285.549-.47 0-1.197-.535-1.97-.52-1.014.015-1.95.59-2.473 1.5C2.47 8.13 3.23 10.91 4.24 12.44c.5.722 1.098 1.537 1.884 1.508.754-.03 1.04-.487 1.952-.487.912 0 1.172.487 1.972.472.813-.014 1.326-.74 1.82-1.463.576-.836.812-1.651.824-1.693-.018-.008-1.528-.587-1.51-2.387z" fill="white"/><path d="M9.773 3.48C10.198 2.97 10.48 2.27 10.4 1.56c-.596.025-1.323.4-1.75.904-.388.45-.726 1.172-.635 1.86.666.05 1.34-.34 1.758-.844z" fill="white"/></svg>
+          App Store
+        </a>
+      </div>
+    </div>
+
+    <!-- NetsuDeta -->
+    <div class="app-card">
+      <div class="app-header">
+        <div class="app-icon">
+          <img src="images/app-store/netsudeta.webp" alt="熱でた？ app icon">
+        </div>
+        <div class="app-meta">
+          <div class="app-name">熱でた？</div>
+          <div class="app-category">体温記録</div>
+        </div>
+      </div>
+      <p class="app-desc">自分と家族の体温を分けて記録。測定履歴やグラフで経過を見返し、画像にして共有できます。Plusでは印刷用のPDFも作れます。</p>
+      <div class="app-footer">
+        <a class="app-store-btn" href="https://apps.apple.com/jp/app/id6831968125" target="_blank" rel="noopener" aria-label="Download 熱でた？ on the App Store">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.182 8.39C11.17 6.888 12.42 6.16 12.48 6.12c-.7-1.023-1.793-1.162-2.18-1.18-0.93-.094-1.814.549-2.285.549-.47 0-1.197-.535-1.97-.52-1.014.015-1.95.59-2.473 1.5C2.47 8.13 3.23 10.91 4.24 12.44c.5.722 1.098 1.537 1.884 1.508.754-.03 1.04-.487 1.952-.487.912 0 1.172.487 1.972.472.813-.014 1.326-.74 1.82-1.463.576-.836.812-1.651.824-1.693-.018-.008-1.528-.587-1.51-2.387z" fill="white"/><path d="M9.773 3.48C10.198 2.97 10.48 2.27 10.4 1.56c-.596.025-1.323.4-1.75.904-.388.45-.726 1.172-.635 1.86.666.05 1.34-.34 1.758-.844z" fill="white"/></svg>
           App Store
         </a>
@@ -797,6 +825,153 @@
   <h2 class="section-label">News</h2>
   <div class="news-list">
     <div class="news-item">
+      <div class="news-date">2026-12-14</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6800244742" target="_blank" rel="noopener">Pアラーム 2.0.0 を公開しました</a></div>
+        <p class="news-text">ホーム画面とアラームの編集画面を見直しました。
+・今日・明日の予定を一覧で確認し、1件ずつ早めたり、遅らせたり、スキップしたりできます。
+・次に鳴るのがスヌーズ中のアラームなら、再び鳴る時刻をホームに表示します。ホームでの時刻変更に加え、Live Activityからもスキップや10分の延期ができます。
+・内蔵アラーム音を3種類追加しました。
+・ライトとダークで太陽・月が切り替わる、新しいアイコンになりました。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-12-04</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6762259685" target="_blank" rel="noopener">Prompter 2.1.2 を公開しました</a></div>
+        <p class="news-text">章の持ち時間を設定した原稿で、再生を開始できないことがある問題を修正しました。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-12-03</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6831968125" target="_blank" rel="noopener">熱でた？ 1.2.0 を公開しました</a></div>
+        <p class="news-text">表示中の体温グラフと測定記録を画像にまとめて、保存・共有できるようになりました。Plusでは、印刷用のA4 PDFも作成できます。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-26</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6831968125" target="_blank" rel="noopener">熱でた？ 1.1.2 を公開しました</a></div>
+        <p class="news-text">名前やアバターを変更しやすくしました。髪型や服、冷却シート、氷のうを追加し、編集中の内容を間違えて消さないよう改善しました。Plusではメガネとサングラス5種、犬3種、ボール4種を選べます。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-24</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6762259538" target="_blank" rel="noopener">Pタイマー 2.0.0 を公開しました</a></div>
+        <p class="news-text">・ホーム画面のウィジェットから、タイマーの開始・一時停止・再開・フェーズ切り替え・終了ができます。
+・ライブアクティビティからアプリを開かずに次のフェーズへ進めます。
+・iPhoneとApple Watchで同じセッションを操作できます。Apple Watch単独でも使えます。
+・タイマーの復元とセッション終了時の確認画面を改善しました。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-23</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6807662203" target="_blank" rel="noopener">ぴくとーぶ 2.2.1 を公開しました</a></div>
+        <p class="news-text">標準のアプリアイコンがピンクのハートになりました。設定からブルーやアンバーも選べます。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-21</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6771007670" target="_blank" rel="noopener">Phonoria 2.3.0 を公開しました</a></div>
+        <p class="news-text">【アップグレードパス対象の機能】
+・曲ごとの歌詞登録・編集を追加し、保存済みの歌詞を再生中の専用ボタンから開けるようにしました。
+・名前付きのA-Bお気に入りを保存・呼び出しできるようになりました。
+・ローカル曲のアートワークを手動で設定できるようになりました。
+
+2.2.0までにPhonoriaを取得した方は、上記3機能を追加購入なしで利用できます。
+年間アップグレードパスで取得した機能は、パスの期限後も引き続き利用できます。
+
+【通常機能の追加・改善】
+・ミニプレイヤーに次の曲ボタンを追加しました。
+・検索を開くとすぐに入力できるようになりました。検索タブの押し直しでも入力を再開できます。
+・検索と歌詞入力で、ボタンや下方向のドラッグによりキーボードを閉じられるようになりました。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-17</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6781726758" target="_blank" rel="noopener">Pantry 2.2.1 を公開しました</a></div>
+        <p class="news-text">・AIレシピの分量調整と、材料・手順の整合性を改善しました。
+・レシピで使う材料と、在庫・買うものの照合を改善しました。
+・冷たい缶詰料理に不要な加熱確認文が付く問題を修正しました。
+・Pantry+の買い切り購入とサブスクリプションの認識を改善しました。
+・ウィジェットのピン留めレシピ表示と登録ボタンを改善し、買うものの登録ボタンを追加しました。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-17</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6771007670" target="_blank" rel="noopener">Phonoria 2.2.0 を公開しました</a></div>
+        <p class="news-text">・取り込んだローカル曲の表示名を変更できるようになりました。音源ファイルを変更せず、再スキャン後も名前を保持します。
+・曲一覧からシャッフル再生や全曲リピートを直接始められるようになりました。
+・英語表示で、曲情報の未設定表示や検索欄の案内文が日本語になる不具合を修正しました。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-13</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6831968125" target="_blank" rel="noopener">熱でた？ 1.1.1 を公開しました</a></div>
+        <p class="news-text">軽微な改善を行いました。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-12</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6807662203" target="_blank" rel="noopener">ぴくとーぶ 2.2.0 を公開しました</a></div>
+        <p class="news-text">・ハート型のレンズ「Heart」を追加しました。Orb・Cubeと同じく、形状は無料で使えます。
+・ハートをタップすると、触れた位置を中心にレンズ全体がぷるんと弾みます。ドラッグ・ピンチ・回転にも対応しています。
+・写真・動画の撮影と読み込み編集で使えます。Proエフェクトを使った保存にはPictOrb Proが必要です。
+・Plainレンズでは、レンズの内側と外側に別々の色フィルターを付けられるようになりました。
+・Inside／Outsideから5つの基本色と「色なし」を無料で選べます。自由色はPictOrb Proで使えます。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-11</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6831968125" target="_blank" rel="noopener">熱でた？ 1.1.0 を公開しました</a></div>
+        <p class="news-text">・iPadに対応しました。広い画面では体温入力と履歴を並べて表示できます。
+・アバター作成にランダム生成を追加しました。
+・人物編集の名前入力欄の表示を修正しました。</p>
+      </div>
+    </div>
+  </div>
+  <details class="news-history">
+    <summary>過去の更新履歴を表示（70件）</summary>
+    <div class="news-list news-list--archive">
+    <div class="news-item">
+      <div class="news-date">2026-11-09</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6831968125" target="_blank" rel="noopener">熱でた？ 1.0.0 を公開しました</a></div>
+        <p class="news-text">初回リリース</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-07</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6800244742" target="_blank" rel="noopener">Pアラーム 1.3.0 を公開しました</a></div>
+        <p class="news-text">雨や雪の日のアラームを、もっと柔軟に設定できるようになりました。
+・雨と雪それぞれで、通常どおり・スキップ・15／30／45／60分早く鳴らす設定を選べます。
+・2か月分のアラームカレンダーを追加しました。予報がある日には天気マークを表示します。
+・中・大ウィジェットでアラームカレンダーを確認できます。
+・祝日のみ鳴らす設定を追加しました（祝日データ対応地域）。
+・コントロールセンターからPアラームを開けるようになりました。
+・アラームの編集画面、横向き表示、アプリを開き直したときの表示を改善しました。</p>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2026-11-06</div>
+      <div class="news-content">
+        <div class="news-title"><a href="https://apps.apple.com/jp/app/id6807662203" target="_blank" rel="noopener">ぴくとーぶ 2.1.0 を公開しました</a></div>
+        <p class="news-text">・ハート型のレンズ「Heart」を追加しました。Orb・Cubeと同じく、形状は無料で使えます。
+・ハートをタップすると、触れた位置を中心にレンズ全体がぷるんと弾みます。ドラッグ・ピンチ・回転にも対応しています。
+・写真・動画の撮影と読み込み編集で使えます。Proエフェクトを使った保存にはPictOrb Proが必要です。</p>
+      </div>
+    </div>
+    <div class="news-item">
       <div class="news-date">2026-11-04</div>
       <div class="news-content">
         <div class="news-title"><a href="https://apps.apple.com/jp/app/id6807662203" target="_blank" rel="noopener">PictOrb 2.0.0 を公開しました</a></div>
@@ -906,10 +1081,6 @@
         <p class="news-text">設定からいつでもApp Storeのレビューを投稿できるようになりました。</p>
       </div>
     </div>
-  </div>
-  <details class="news-history">
-    <summary>過去の更新履歴を表示（55件）</summary>
-    <div class="news-list news-list--archive">
     <div class="news-item">
       <div class="news-date">2026-09-08</div>
       <div class="news-content">
@@ -1442,7 +1613,7 @@ iPhone / iPad / Mac で使えるアプリとして、App Store テキストも�
   <div class="about-inner">
     <div class="about-avatar">A</div>
     <h2>AkkyApps</h2>
-    <p>「使っていて気持ちいい」アプリを目指して、個人で iOS アプリを開発しています。シンプルさと使いやすさを大切に。</p>
+    <p>暮らしや学習に使えるiPhone・iPadアプリを個人で開発しています。</p>
   </div>
 </section>
 

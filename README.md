@@ -20,6 +20,7 @@ icons/                       # アプリアイコン PNG
 
 1. `data/apps.json` を編集
    - トップの主役は `featured[]` の順序・見出し・説明で管理。現在はPrompter、Pアラーム、PictOrb。アイコンとリンクは `apps[]` を共用し、通常一覧との重複を除外する
+   - おすすめのスクリーンショットは日本のApp Storeの掲載画像を `images/app-store/` にWebPで保存し、`featured[].screenshot` にパス・実寸・代替テキスト・素材URLを登録する
    - アプリ追加/更新: `apps[]`(`section`: apps / kids / tools、`icon.type`: pair / single / silhouette / emoji)
    - リリース告知: 日本向けApp Storeの「バージョン履歴」と同じ内容を `news[]` に `{date, appId, version, title, body, url}` で保持
    - App Store側に説明がない初回版だけ、本文を `初回リリース` とする
