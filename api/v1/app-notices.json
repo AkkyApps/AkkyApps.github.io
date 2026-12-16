@@ -1,5 +1,21 @@
 {
   "schemaVersion": 1,
   "requiredUpdatesEnabled": false,
-  "apps": {}
+  "apps": {
+    "ptimer": {
+      "notice": {
+        "id": "ptimer-internal-check-20261216-01",
+        "localizations": {
+          "ja": {
+            "title": "お知らせの表示テスト",
+            "message": "Pタイマーのお知らせの表示確認です。操作は不要です。"
+          },
+          "en-US": {
+            "title": "Announcement display test",
+            "message": "This is a display test for PTimer announcements. No action is needed."
+          }
+        }
+      }
+    }
+  }
 }
